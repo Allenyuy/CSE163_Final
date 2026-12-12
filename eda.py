@@ -1,5 +1,13 @@
+'''
+CSE 163
+Allen Yan
+This tool aims to analyze and pre-process the
+data of a hydralic machine and forms graphs to
+visualize its features.
+'''
 import pandas as pd
 import plotly.express as px
+from analysis import compare_models, compare_features
 
 
 def main():
@@ -57,9 +65,10 @@ def main():
     plot_pressure(features)
     plot_flow(features)
     plot_temperature(features)
+    compare_models(features)
+    compare_features(features)
 
 
-# get the size of the files
 def get_size(data):
     """Return the number of rows and columns in the dataset."""
     return data.shape
@@ -162,6 +171,6 @@ def plot_temperature(features):
     fig.write_image("temperature_boxplot.png")
     fig.show()
 
+
 if __name__ == "__main__":
     main()
-    
