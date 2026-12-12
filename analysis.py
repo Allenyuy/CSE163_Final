@@ -1,3 +1,10 @@
+'''
+CSE 163
+Allen Yan
+This tool aims to pre-process the
+data of a hydralic machine used for training ml 
+models to detect faulty valve cycles.
+'''
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, recall_score
@@ -66,7 +73,6 @@ def compare_features(features):
         accuracy = accuracy_score(y_test, predictions)
         recall = recall_score(y_test, predictions)
 
-        # Measure inference time over 50 runs
         times = []
 
         for _ in range(50):
